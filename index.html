@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti</title>
+
+<style>
+body{
+  margin:0;
+  background:#0f172a;
+  font-family:Arial, sans-serif;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* tarjetas */
+.card{
+  background:#111827;
+  padding:30px;
+  border-radius:20px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(255,255,255,0.08);
+  animation:fade 1s ease;
+  position:relative;
+  z-index:2;
+}
+
+img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+button{
+  margin-top:15px;
+  padding:12px 22px;
+  border:none;
+  border-radius:12px;
+  background:#f472b6;
+  color:white;
+  font-size:16px;
+}
+
+.hidden{display:none;}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1;}
+}
+
+/* flores */
+.flower{
+  position:fixed;
+  top:-20px;
+  font-size:18px;
+  opacity:0.7;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+  }
+}
+
+/* corazón final */
+.heart{
+  position:fixed;
+  font-size:40px;
+  bottom:40%;
+  left:50%;
+  transform:translateX(-50%);
+  animation:pop 1s ease forwards;
+}
+
+@keyframes pop{
+  0%{opacity:0; transform:translate(-50%,20px) scale(0.5);}
+  50%{opacity:1; transform:translate(-50%,0) scale(1.2);}
+  100%{opacity:0; transform:translate(-50%,-40px) scale(1);}
+}
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-3px);}
+  50%{transform:translateX(3px);}
+  75%{transform:translateX(-3px);}
+  100%{transform:translateX(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="p1">
+  <img src="foto1.jpeg">
+  <p>Esta primera foto en el museo juntos me gusta mucho, mas que el lugar me gusto  estar contigo y conocer como ves el arte y las cosas, estar ahi contigo hizo que todo se sintiera especial...
+</p>
+  <button onclick="next1()">Siguiente</button>
+</div>
+
+<div class="card hidden" id="p2">
+  <img src="foto2.jpeg">
+  <p>Ese día no solo celebramos tu carta de liberacion, tambien el comienzo de una nueva etapa para ti, entre pasillos, compras y risas el lugar se volvio nuestro, yo solo pensaba en lo bonito que es acompañarte en momentos que marcan tu historia, mas que la foto fue el verte sonreir, verte feliz... tus logros son muy importantes para mi..</p>
+  <button onclick="next2()">Siguiente</button>
+</div>
+
+<div class="card hidden" id="p3">
+  <h2>💗</h2>
+  <p>Me gustas muchísimo.</p>
+  <p>Y me gusta seguir construyendo contigo...</p>
+  <p style="opacity:0.6">Me gusta mucho lo que tenemos…</p>
+</div>
+
+<script>
+/* FLORES SUAVES */
+function createFlower(){
+  const flower = document.createElement("div");
+  flower.className="flower";
+
+  const flowers = ["🌼","🌸","🌺","🌷","🌻","💮","❤️","💕"];
+  flower.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+
+  flower.style.left=Math.random()*100+"vw";
+  flower.style.animationDuration=(6+Math.random()*4)+"s";
+
+  document.body.appendChild(flower);S
+
+  setTimeout(()=>flower.remove(),10000);
+}
+
+/* flujo normal */
+function next1(){
+  document.getElementById("p1").classList.add("hidden");
+  document.getElementById("p2").classList.remove("hidden");
+}
+
+function next2(){
+  document.getElementById("p2").classList.add("hidden");
+  document.getElementById("p3").classList.remove("hidden");
+
+  // un poco más de flores al final
+  for(let i=0;i<8;i++){
+    setTimeout(createFlower,i*200);
+  }
+}
+
+function final(){
+
+  // vibración visual del botón
+  const btn = event.target;
+  btn.style.animation="shake 0.4s";
+
+  setTimeout(()=>{
+    btn.style.animation="";
+  },400);
+
+  // corazón
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="🤍";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),1000);
+}
+
+
+/* flores iniciales suaves */
+setInterval(createFlower,500);
+</script>
+
+</body>
+</html>
